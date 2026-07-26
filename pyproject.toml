@@ -1,0 +1,36 @@
+[project]
+name = "finops"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.140.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "ruff>=0.16.0",
+]
+# Test configuration
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+# Linting configuration
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+# Linting configuration
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+# Type checking configuration
+[tool.mypy]
+python_executable = "python3.12"
+mypy_path = "src"
+strict = true
